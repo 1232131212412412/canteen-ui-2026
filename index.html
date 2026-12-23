@@ -236,15 +236,18 @@ img{display:block}
 
 /* login */
 .login{flex:1;min-height:0;padding:0 28px;display:flex;flex-direction:column;position:relative;background:radial-gradient(120% 70% at 50% 0%,#FFF1DC 0%,#FFF7E8 55%,#FFF7E8 100%)}
-.login-brand{font-family:"Noto Serif SC","Songti SC",serif;font-weight:700;font-size:36px;line-height:1;letter-spacing:-.04em;margin-top:78px}
+.login-logo{width:96px;height:96px;margin:72px auto 0;display:grid;place-items:center;border-radius:28px;background:rgba(255,255,255,.6);box-shadow:0 16px 40px rgba(122,74,16,.14)}
+.login-logo svg{width:88px;height:88px;display:block}
+.login-brand{font-family:"Noto Serif SC","Songti SC",serif;font-weight:700;font-size:36px;line-height:1;letter-spacing:-.04em;margin-top:28px;text-align:center}
 .login-brand em{color:var(--primary);font-style:normal}
-.login-tag{font-size:16px;color:var(--muted);line-height:1.5;margin-top:16px}
-.login-art{width:190px;height:190px;border-radius:50%;margin:0 auto;margin-top:44px;display:grid;place-items:center;background:radial-gradient(120% 120% at 50% 30%,#FFF7E8 0%,#FFF0D2 60%,#FFE3B0 100%);box-shadow:0 30px 60px rgba(86,47,24,.18),inset 0 0 0 8px rgba(255,255,255,.5)}
-.login-art .brand-mark{width:112px;height:112px;filter:drop-shadow(0 6px 10px rgba(122,74,16,.22))}
-.login-actions{margin-top:auto;padding-bottom:28px}
-.login-actions .btn{width:100%}
-.btn-outline{height:48px;border:1px solid #E6C894;border-radius:14px;color:#7A4A10;background:transparent;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center}
-.login-note{font-size:12px;line-height:1.5;color:#A8937A;text-align:center;margin:14px 0 0}
+.login-tag{font-size:16px;color:var(--muted);line-height:1.5;margin-top:14px;text-align:center}
+.login-actions{margin-top:auto;padding-bottom:28px;display:flex;flex-direction:column;gap:14px}
+.btn-login{height:52px;border-radius:16px;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;border:none;cursor:pointer;transition:transform .08s ease}
+.btn-login:active{transform:scale(.97)}
+.btn-login svg{width:22px;height:22px;flex:none}
+.btn-wechat{background:#07C160;color:#fff;box-shadow:0 10px 24px rgba(7,193,96,.28)}
+.btn-campus{background:var(--primary);color:#fff;box-shadow:0 10px 24px rgba(245,165,36,.32)}
+.login-note{font-size:12px;line-height:1.5;color:#A8937A;text-align:center;margin:6px 0 0}
 
 /* qr login */
 .qr-box{width:208px;margin:0 auto;margin-top:44px}
@@ -280,8 +283,9 @@ img{display:block}
 .scan-demo{height:48px;border:1px solid rgba(245,165,36,.5);border-radius:14px;background:rgba(245,165,36,.12);color:#F5A524;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px}
 
 /* canteen list */
-.hall-tabs{display:flex;gap:8px;margin:16px 24px 0;overflow:hidden}
-.hall-tabs .chip{padding:8px 14px}
+.hall-tabs{display:flex;gap:8px;margin:16px 24px 0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none;padding-bottom:2px}
+.hall-tabs::-webkit-scrollbar{display:none}
+.hall-tabs .chip{flex:none;padding:8px 14px}
 .hall-list{padding:12px 24px 0}
 .hall-card{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);border-radius:18px;background:var(--surface);margin-bottom:10px}
 .hall-pic{width:58px;height:58px;border-radius:13px;object-fit:cover;background:#FFEED8;flex:none}
@@ -547,18 +551,20 @@ img{display:block}
       <span class="sys"><span class="signal"><i></i><i></i><i></i><i></i></span><svg width="17" height="13" viewBox="0 0 17 13" fill="none"><path d="M1.2 4.4C3.1 2.7 5.4 1.8 8.5 1.8c3 0 5.4.9 7.3 2.6M3.8 7.1c1.3-1.1 2.9-1.7 4.7-1.7 1.8 0 3.4.6 4.7 1.7M6.4 9.7c.6-.5 1.3-.8 2.1-.8.8 0 1.5.3 2.1.8" stroke="#2C211B" stroke-width="1.3" stroke-linecap="round"/><circle cx="8.5" cy="11.3" r=".9" fill="#2C211B"/></svg><span class="battery"><span></span></span></span>
     </div>
     <div class="login">
+      <div class="login-logo">
+        <svg viewBox="0 0 96 96" fill="none"><circle cx="48" cy="48" r="46" fill="#FFF4E0"/><circle cx="48" cy="48" r="46" stroke="#F5A524" stroke-width="3"/><path d="M20 46h56a12 12 0 0 1-12 12H32a12 12 0 0 1-12-12Z" fill="#F5A524"/><path d="M32 58h32l-5 22a7 7 0 0 1-7 5h-8a7 7 0 0 1-7-5l-5-22Z" fill="#E8911C"/><path d="M30 30c0 6-4 10-9 10s-9-4-9-10 4-10 9-10 9 4 9 10Z" fill="#C77A08"/><path d="M50 28c0 6-4 10-9 10s-9-4-9-10 4-10 9-10 9 4 9 10Z" fill="#C77A08"/><path d="M70 30c0 6-4 10-9 10s-9-4-9-10 4-10 9-10 9 4 9 10Z" fill="#C77A08"/><path d="M36 42c0 3-2 5-5 5s-5-2-5-5 2-5 5-5 5 2 5 5Z" fill="#fff"/><path d="M52 41c0 3-2 5-5 5s-5-2-5-5 2-5 5-5 5 2 5 5Z" fill="#fff"/><path d="M66 43c0 3-2 5-5 5s-5-2-5-5 2-5 5-5 5 2 5 5Z" fill="#fff"/></svg>
+      </div>
       <div class="login-brand">这一<em>餐</em></div>
       <div class="login-tag">好好吃饭，趁热。</div>
-      <div class="qr-box">
-        <div class="qr-card">
-          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAfQAAAH0AQMAAADxGE3JAAAABlBMVEX///8AAABVwtN+AAAACXBIWXMAAA7EAAAOxAGVKw4bAAADtUlEQVR4nO2dQW7jQAwEGfiQY57gp+hp0tP0FD3BRx8M93qG7BlqsdjdW0CnCcFQbBdvDbLJUWz2zbGA8bDlYfaBwy+za3vXvuBfxK1d9ontcyDYxYuvzT8oBPIeI4Vj5Fc0fnPkU7z4+vxC8USuV4rnSOTkS0Ue22dcfi9e/PvwDjfZPOPGGhklhIXExIt/T/6C3bGPXD9GigbdxYt/L95j9k/PpKJom0Ajsf5H/yVefB0eDG+hng2bF0I8vLZ/+G/x4kvxOVxL1/7JwZvb9A+Nt7+EePEF+QUUD0mPa7sHKwcQ/mFFdFEI/YgXX5Z/Mful57n0LE9vm6aFGPMjf70ze3RR4sUX5/EgnPXjRiKRXUgAzXMX0i5e/I/mnbQuwShBzxAfkv/uFtz3b5Hi7v5bvPjSvE0L/ipErhma76GZUJFx+HpnFyZefHU+gv1XiAeRy+by2f9aia3ixVfnF27eIp6n5bOdlg8tWDlCceLFl+bNLbh/6PvntILLfCohHlukFC++LO87h1cKJBV5imvMXydP5xAlZO6vxYuvyYeE3EJfAj54Cjv7B3+9h4XG1J948WX5TIYaPpjFwkIbD5+STyoSL74037H8akk/B83zbe6fW/AphF28+DfgY3g09gcpCzcHLThIghcP8eLFt9j7x+5F7OS/w3an+dPG1xXixVfnR//lRpw7B5sWZIgnLLg/xRBfEy++NM/6sacVhHXn0evH0M/cP49X8eKr82PmCp6/Aw9fHO1j3E4riM14BEm8+Dfgx/75pB82T1eAy2dwCrv1kxexghAvvjTv+hn9U5iHE9ziFu+t4AiWB5HEi6/N73TOC+L8xWGn+pGyrKwcST/ixZfmOTy1fv4I4Rw8kSsnRkhfsXZbezbcxYsvzi+9eOyX2L+hy+Y6nz8A98+eYuPktMHcP4gXX5bP5y8u5JHPX8T8qCda3Tn8aX8gXvzP5DmFXfq3j2G+mxEBIoU3Yi3ucX7D64948bV5l5C3YAufXzvCiCOFpfMXqf6IF1+Wz7Eg/AdGFxbnj3KizRqJNIIVL74qv4z30/z1OlQUh+8ixfj9gyge4sVX5x82b7oLNx8+2RjBjuErEP47+qfpH8SLL8svYPM0+icL53zYMM8uoRUztj/8foh48XV58PcPPOIePIIx9w/z/xeJF/82/GMWD++fEGUD4/mb3jatOM2PxIsvzHssPkXKh0/DSwfZR6jGJzcB8eLfgAfjEWfxDs9HIaXzd8H//vyNePE/lv/m+AXToVY2X5LJ3AAAAABJRU5ErkJggg==" alt="扫码登录二维码">
-          <span class="qr-center"><svg class="icon" viewBox="0 0 96 96"><path d="M12 42h72a12 12 0 0 1-12 12H24a12 12 0 0 1-12-12Z" fill="#fff"/><path d="M24 54h48l-5 22a8 8 0 0 1-8 6H37a8 8 0 0 1-8-6l-5-22Z" fill="#fff"/><ellipse cx="48" cy="40" rx="22" ry="8" fill="#F5A524"/></svg></span>
-        </div>
-        <div class="qr-hint"><svg class="icon" viewBox="0 0 24 24"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><path d="M4 12h16"/></svg>打开<b>微信扫一扫</b>，扫这个码登录</div>
-      </div>
       <div class="login-actions">
-        <button class="btn btn-primary" onclick="goHome()">微信一键登录</button>
-        <button class="btn-outline" style="margin-top:10px" onclick="studentLogin()">学号登录</button>
+        <button class="btn-login btn-wechat" onclick="goHome()">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.5 4C5.9 4 3 6.5 3 9.6c0 1.7.9 3.3 2.3 4.3l-.6 1.9 2.1-1.1c.5.2 1.1.3 1.7.3.2 0 .5 0 .7-.1a5 5 0 0 1-.4-1.9c0-2.9 2.6-5.2 5.9-5.2h.4C14.6 5.5 12.3 4 9.5 4Zm-2 3.6a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8Zm4 0a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8Z"/><path d="M15 10.8c-3 0-5.4 2-5.4 4.6 0 1.5.8 2.8 2.1 3.7l-.5 1.7 1.9-1c.6.2 1.2.2 1.9.2 3 0 5.4-2 5.4-4.6S18 10.8 15 10.8Zm-2.2 3.2a.8.8 0 1 1 0 1.5.8.8 0 0 1 0-1.5Zm4.4 0a.8.8 0 1 1 0 1.5.8.8 0 0 1 0-1.5Z"/></svg>
+          微信一键登录
+        </button>
+        <button class="btn-login btn-campus" onclick="studentLogin()">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="M6 10.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5"/><path d="M22 8v6"/></svg>
+          校园通一键登录
+        </button>
         <p class="login-note">登录即表示同意《用户协议》和《隐私政策》</p>
       </div>
     </div>
