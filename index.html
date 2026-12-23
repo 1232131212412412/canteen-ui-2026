@@ -58,7 +58,7 @@ img{display:block}
 .subline .icon{color:var(--primary)}
 .head-actions{display:flex;align-items:center;gap:10px;flex:none;padding-top:2px}
 .iconbtn{position:relative;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.56);border:1px solid rgba(234,220,207,.95);color:var(--ink)}
-.badge{position:absolute;top:-3px;right:-3px;min-width:17px;height:17px;border-radius:9px;padding:0 5px;background:var(--primary);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;border:2px solid var(--cream)}
+.badge{position:absolute;top:-4px;right:-6px;min-width:18px;height:18px;border-radius:9px;padding:0 6px;background:var(--primary);color:#fff;font-size:12px;font-weight:700;line-height:18px;text-align:center;white-space:nowrap;border:2px solid var(--cream);box-sizing:border-box}
 .avatar{width:42px;height:42px;border-radius:50%;background:#FFE3C2;color:#8A5A20;display:grid;place-items:center;font-family:"Noto Serif SC",serif;font-weight:700;font-size:20px;border:1px solid #F0C78E}
 
 /* ticket */
@@ -85,7 +85,8 @@ img{display:block}
 .search-row input::placeholder{color:var(--soft)}
 .search-row .filterbtn{flex:none;justify-self:flex-end}
 .filterbtn{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;color:var(--primary);background:#FFF0DC}
-.chips{display:flex;gap:8px;margin:12px 24px 0;overflow:hidden}
+.chips{display:flex;gap:8px;margin:12px 24px 0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
 .chip{flex:none;border-radius:999px;padding:8px 15px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:16px;line-height:1}
 .chip.active{background:var(--primary);border-color:var(--primary);color:#fff;font-weight:600}
 .window-row{display:flex;gap:8px;margin:12px 24px 0;overflow-x:auto;padding-bottom:2px}
