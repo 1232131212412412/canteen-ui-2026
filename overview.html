@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>这一餐 · 页面总览</title>
+<style>
+:root{--bg:#F0E7D6;--ink:#2C211B;--muted:#8A7666;--primary:#F5A524}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1440px;margin:0 auto;padding:32px 28px 60px}
+h1{font-family:"Noto Serif SC","Songti SC",serif;font-size:32px;margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:14px;margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:24px}
+.card{background:#fff;border-radius:18px;padding:14px 14px 12px;box-shadow:0 8px 24px rgba(92,60,18,.08)}
+.card .label{font-size:13px;font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.card .label .no{width:20px;height:20px;border-radius:50%;background:var(--primary);color:#fff;font-size:11px;display:grid;place-items:center;flex:none}
+.phone{position:relative;width:100%;padding-top:216.79%;border-radius:18px;overflow:hidden;box-shadow:0 6px 18px rgba(92,60,18,.14)}
+.phone iframe{position:absolute;top:0;left:0;width:393px;height:852px;border:0;display:block;transform-origin:top left}
+.hero{display:flex;gap:28px;align-items:center;background:linear-gradient(135deg,#fff,#FFF6E6);border-radius:22px;padding:26px 30px;margin-bottom:30px;box-shadow:0 10px 30px rgba(92,60,18,.10);flex-wrap:wrap}
+.hero .qrbox{flex:none;background:#fff;border-radius:16px;padding:12px;box-shadow:0 6px 18px rgba(92,60,18,.14)}
+.hero .qrbox img{width:180px;height:180px;display:block;border-radius:8px}
+.hero .info{flex:1;min-width:240px}
+.hero .info h2{font-size:20px;margin:0 0 10px}
+.hero .info p{color:var(--muted);font-size:14px;line-height:1.7;margin:0 0 6px}
+.hero .info .url{font-family:monospace;background:#fff;border:1px dashed var(--primary);color:var(--ink);padding:8px 12px;border-radius:10px;display:inline-block;font-size:13px;word-break:break-all}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>这一餐 · 页面总览</h1>
+  <p class="sub">13 屏 · 393×852 · 元气橙黄主题 · 缩略图按比例缩放</p>
+  <div class="hero">
+    <div class="qrbox"><img src="assets/preview_qr.png" alt="扫码打开小程序"></div>
+    <div class="info">
+      <h2>📱 扫码体验完整小程序</h2>
+      <p>用手机微信扫一扫右侧二维码，即可在手机上打开「这一餐」校园食堂点餐小程序，体验完整的点餐流程。</p>
+      <p class="url">https://1232131212412412.github.io/canteen-ui-2026/</p>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+</div>
+<script>
+const screens = [
+  {name:'登录', id:'screen-login'},
+  {name:'扫码点餐', id:'screen-scan'},
+  {name:'首页', id:'screen-home'},
+  {name:'食堂列表', id:'screen-canteen'},
+  {name:'菜品详情', id:'screen-detail'},
+  {name:'确认订单', id:'screen-confirm'},
+  {name:'订单详情', id:'screen-order'},
+  {name:'订单列表', id:'screen-orders'},
+  {name:'评价订单', id:'screen-review'},
+  {name:'个人中心', id:'screen-profile'},
+  {name:'我的收藏', id:'screen-fav'},
+  {name:'设置', id:'screen-settings'},
+];
+const grid = document.getElementById('grid');
+screens.forEach((sc, i) => {
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.innerHTML = '<div class="label"><span class="no">'+(i+1)+'</span>'+sc.name+'</div>';
+  const phone = document.createElement('div');
+  phone.className = 'phone';
+  const ifr = document.createElement('iframe');
+  ifr.src = 'index.html?screen='+sc.id;
+  ifr.setAttribute('scrolling','no');
+  phone.appendChild(ifr);
+  card.appendChild(phone);
+  grid.appendChild(card);
+  // 用容器实际宽度计算缩放，保证完整显示且各屏统一
+  const w = phone.clientWidth;
+  const scale = w / 393;
+  ifr.style.transform = 'scale('+scale+')';
+});
+</script>
+</body>
+</html>
