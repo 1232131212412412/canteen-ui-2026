@@ -39,14 +39,11 @@ img{display:block}
 .battery{width:22px;height:11px;border:1.4px solid var(--ink);border-radius:3px;position:relative;padding:1.5px}
 .battery:after{content:"";width:3px;height:4px;border-radius:1px;background:var(--ink);position:absolute;right:-4px;top:2px}
 .battery span{display:block;height:100%;width:80%;background:var(--ink);border-radius:1px}
-.scroll{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:transparent transparent}
-.scroll::-webkit-scrollbar{width:5px}
-.scroll::-webkit-scrollbar-track{background:transparent}
-.scroll::-webkit-scrollbar-thumb{background:transparent;border-radius:10px}
-.scroll:hover::-webkit-scrollbar-thumb{background:rgba(122,90,40,.32)}
-.scroll:hover::-webkit-scrollbar-thumb:hover{background:rgba(122,90,40,.5)}
-.scroll{scrollbar-color:transparent transparent}
-.scroll:hover{scrollbar-color:rgba(122,90,40,.32) transparent}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none}
+.scroll::-webkit-scrollbar{width:4px}
+.scroll::-webkit-scrollbar-track{background:transparent;border:0}
+.scroll::-webkit-scrollbar-thumb{background:transparent;border-radius:4px}
+.scroll.scrolling::-webkit-scrollbar-thumb{background:rgba(122,90,40,.45)}
 .icon{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block;flex:none}
 .icon.sm{width:20px;height:20px}
 .icon.xs{width:16px;height:16px}
@@ -293,12 +290,11 @@ img{display:block}
 
 /* dish detail */
 .detail{position:relative;height:100%;overflow:hidden;background:var(--cream)}
-.detail-scroll{position:absolute;inset:0;bottom:0;overflow-y:auto;padding-bottom:104px;scrollbar-width:thin;scrollbar-color:transparent transparent}
-.detail-scroll::-webkit-scrollbar{width:5px}
-.detail-scroll::-webkit-scrollbar-track{background:transparent}
-.detail-scroll::-webkit-scrollbar-thumb{background:transparent;border-radius:10px}
-.detail-scroll:hover::-webkit-scrollbar-thumb{background:rgba(122,90,40,.32)}
-.detail-scroll:hover{scrollbar-color:rgba(122,90,40,.32) transparent}
+.detail-scroll{position:absolute;inset:0;bottom:0;overflow-y:auto;padding-bottom:104px;scrollbar-width:none;-ms-overflow-style:none}
+.detail-scroll::-webkit-scrollbar{width:4px}
+.detail-scroll::-webkit-scrollbar-track{background:transparent;border:0}
+.detail-scroll::-webkit-scrollbar-thumb{background:transparent;border-radius:4px}
+.detail-scroll.scrolling::-webkit-scrollbar-thumb{background:rgba(122,90,40,.45)}
 .detail-hero{height:278px;width:100%;object-fit:cover}
 .detail-topbar{position:absolute;top:0;left:0;right:0;z-index:2}
 .floatbtn-white{width:44px;height:44px;border-radius:50%;background:rgba(255,253,248,.92);box-shadow:0 4px 16px rgba(62,38,20,.12);display:grid;place-items:center;color:var(--ink);border:1px solid rgba(234,220,207,.8)}
@@ -1330,12 +1326,29 @@ function studentLogin(){
   setTimeout(goHome,500);
 }
 
+// ===== 滚动条显隐（滑动时显示，停止后隐藏） =====
+function initScrollbarHint(){
+  var scrollers = document.querySelectorAll('.scroll, .detail-scroll');
+  var timers = {};
+  scrollers.forEach(function(el){
+    var hide = function(){
+      el.classList.remove('scrolling');
+    };
+    el.addEventListener('scroll', function(){
+      el.classList.add('scrolling');
+      if(timers[el]) clearTimeout(timers[el]);
+      timers[el] = setTimeout(hide, 600);
+    });
+  });
+}
+
 // ===== 初始化 =====
 function init(){
   renderMenu();
   buildDetail(MENU[0]);
   renderOrderList();
   updateFavHint();
+  initScrollbarHint();
   document.getElementById('cartBadge').textContent = cartCount;
   var params = new URLSearchParams(location.search);
   var sc = params.get('screen');
